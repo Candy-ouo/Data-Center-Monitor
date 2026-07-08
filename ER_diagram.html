@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TSAR 四表 ER 关系图</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Consolas, Menlo, 'Microsoft YaHei', monospace;
+        margin: 0;
+        padding: 24px;
+        background: #f4f6fb;
+        color: #1f2937;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 4px;
+      }
+      .sub {
+        color: #6b7280;
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .legend {
+        font-size: 12px;
+        color: #374151;
+        margin-bottom: 8px;
+      }
+      .legend span {
+        display: inline-block;
+        margin-right: 18px;
+      }
+      .dot {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+
+      .stage {
+        position: relative;
+        width: 1160px;
+        height: 720px;
+        margin: 8px auto;
+      }
+      svg.links {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .card {
+        position: absolute;
+        width: 360px;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+      .card .head {
+        padding: 8px 12px;
+        color: #fff;
+        font-weight: bold;
+        font-size: 15px;
+      }
+      .card .kind {
+        font-weight: normal;
+        font-size: 11px;
+        opacity: 0.9;
+      }
+      .card table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      .card td {
+        padding: 5px 10px;
+        border-top: 1px solid #eef2f7;
+      }
+      .card td.fname {
+        font-weight: 600;
+        width: 42%;
+      }
+      .card td.ftype {
+        color: #6b7280;
+        width: 33%;
+      }
+      .card td.fkey {
+        width: 25%;
+        text-align: right;
+      }
+      .pk {
+        color: #b45309;
+        font-weight: 700;
+      }
+      .fk {
+        color: #1d4ed8;
+        font-weight: 700;
+      }
+      .tag-pk {
+        background: #fef3c7;
+        color: #b45309;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 11px;
+      }
+      .tag-fk {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 11px;
+      }
+
+      /* positions */
+      #host {
+        left: 30px;
+        top: 70px;
+      }
+      #mod {
+        left: 770px;
+        top: 70px;
+      }
+      #disk {
+        left: 30px;
+        top: 420px;
+      }
+      #pref {
+        left: 770px;
+        top: 420px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>TSAR 监控系统 · 四表 ER 关系图</h1>
+    <div class="sub">
+      维表（黄蓝）描述"对象与指标"，事实表（橙）记录时间序列采样值；事实表通过外键关联到维表。
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background: #3b82f6"></i>维表 / 主键 PK</span>
+      <span
+        ><i class="dot" style="background: #f97316"></i>事实表 / 外键 FK</span
+      >
+      <span
+        ><i class="dot" style="background: #16a34a"></i>关系连线 (1 : N)</span
+      >
+    </div>
+
+    <div class="stage">
+      <svg class="links" viewBox="0 0 1160 720">
+        <!-- HOST -> DISK (hostid) -->
+        <path
+          d="M210,250 L210,420"
+          stroke="#16a34a"
+          stroke-width="2"
+          fill="none"
+        />
+        <text x="218" y="340" fill="#16a34a" font-size="13">
+          1 : N (hostid)
+        </text>
+        <!-- HOST -> PREF (hostid) -->
+        <path
+          d="M250,250 C520,330 700,350 950,420"
+          stroke="#16a34a"
+          stroke-width="2"
+          fill="none"
+        />
+        <text x="600" y="345" fill="#16a34a" font-size="13">
+          1 : N (hostid)
+        </text>
+        <!-- MOD -> DISK (mod) -->
+        <path
+          d="M910,250 C640,330 460,350 210,420"
+          stroke="#16a34a"
+          stroke-width="2"
+          fill="none"
+        />
+        <text x="560" y="320" fill="#16a34a" font-size="13">
+          1 : N (mod, type=disk)
+        </text>
+        <!-- MOD -> PREF (mod) -->
+        <path
+          d="M950,250 L950,420"
+          stroke="#16a34a"
+          stroke-width="2"
+          fill="none"
+        />
+        <text x="958" y="340" fill="#16a34a" font-size="13">
+          1 : N (mod, type=pref)
+        </text>
+
+        <!-- crow foot at fact ends -->
+        <g stroke="#16a34a" stroke-width="2">
+          <path d="M196,420 L210,414 L224,420" />
+          <path d="M210,414 L210,420" />
+          <path d="M936,420 L950,414 L964,420" />
+          <path d="M950,414 L950,420" />
+          <path d="M196,420 L210,426 L224,420" />
+          <path d="M210,426 L210,420" />
+          <path d="M936,420 L950,426 L964,420" />
+          <path d="M950,426 L950,420" />
+        </g>
+      </svg>
+
+      <!-- HOST_DETAIL -->
+      <div class="card" id="host">
+        <div class="head" style="background: #3b82f6">
+          HOST_DETAIL <span class="kind">| 主机</span>
+        </div>
+        <table>
+          <tr>
+            <td class="fname">hostid</td>
+            <td class="ftype">string</td>
+            <td class="fkey"><span class="tag-pk">PK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">hostname</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">owner</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">model</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">location1</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">location2</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- MOD_DETAIL -->
+      <div class="card" id="mod">
+        <div class="head" style="background: #3b82f6">
+          MOD_DETAIL <span class="kind">| 指标</span>
+        </div>
+        <table>
+          <tr>
+            <td class="fname">mod</td>
+            <td class="ftype">string</td>
+            <td class="fkey"><span class="tag-pk">PK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">type</td>
+            <td class="ftype">enum: disk/pref</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">desc</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">unit</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">tag</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- DISK_TSAR -->
+      <div class="card" id="disk">
+        <div class="head" style="background: #f97316">
+          DISK_TSAR <span class="kind">| 磁盘 (type=disk)</span>
+        </div>
+        <table>
+          <tr>
+            <td class="fname">ts</td>
+            <td class="ftype">bigint (时间戳)</td>
+            <td class="fkey"><span class="tag-pk">PK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">hostid</td>
+            <td class="ftype">string</td>
+            <td class="fkey"><span class="tag-fk">FK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">type</td>
+            <td class="ftype">string='disk'</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">mod</td>
+            <td class="ftype">string</td>
+            <td class="fkey">
+              <span class="tag-pk">PK</span> <span class="tag-fk">FK</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="fname">value</td>
+            <td class="ftype">double</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">tag</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- PREF_TSAR -->
+      <div class="card" id="pref">
+        <div class="head" style="background: #f97316">
+          PREF_TSAR <span class="kind">| 性能 (type=pref)</span>
+        </div>
+        <table>
+          <tr>
+            <td class="fname">ts</td>
+            <td class="ftype">bigint (时间戳)</td>
+            <td class="fkey"><span class="tag-pk">PK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">hostid</td>
+            <td class="ftype">string</td>
+            <td class="fkey"><span class="tag-fk">FK</span></td>
+          </tr>
+          <tr>
+            <td class="fname">type</td>
+            <td class="ftype">string='pref'</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">mod</td>
+            <td class="ftype">string</td>
+            <td class="fkey">
+              <span class="tag-pk">PK</span> <span class="tag-fk">FK</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="fname">value</td>
+            <td class="ftype">double</td>
+            <td class="fkey"></td>
+          </tr>
+          <tr>
+            <td class="fname">tag</td>
+            <td class="ftype">string</td>
+            <td class="fkey"></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>

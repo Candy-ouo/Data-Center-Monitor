@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920">
+<title>Data Center Monitor</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Header -->
+  <header id="header">
+    <div class="header-left">
+      <span class="logo-icon">⬡</span>
+      <h1>Data Center Monitor</h1>
+    </div>
+    <div class="header-center">
+      <div class="status-dot live"></div>
+      <span id="liveTime">--</span>
+      <span class="sep">|</span>
+      <span>20 台主机 · 正常运行</span>
+    </div>
+    <div class="header-right">
+      <span class="badge ok">● 正常 18</span>
+      <span class="badge warn">● 警告 1</span>
+      <span class="badge err">● 严重 1</span>
+    </div>
+  </header>
+
+  <!-- Row 1 -->
+  <section class="grid-row row-1">
+    <div class="panel gauge-panel">
+      <div class="panel-title"><span class="icon-cpu"></span>CPU 使用率</div>
+      <div id="chartCpuGauge" class="chart-box"></div>
+    </div>
+    <div class="panel trend-panel">
+      <div class="panel-title"><span class="icon-line"></span>CPU / 内存 趋势 (7日)</div>
+      <div id="chartCpuMem" class="chart-box"></div>
+    </div>
+    <div class="panel alert-panel">
+      <div class="panel-title"><span class="icon-bell"></span>实时告警</div>
+      <div class="alert-list" id="alertList"></div>
+    </div>
+  </section>
+
+  <!-- Row 2 -->
+  <section class="grid-row row-2">
+    <div class="panel heatmap-panel">
+      <div class="panel-title"><span class="icon-grid"></span>磁盘 Util% 热力图 (主机 × 日)</div>
+      <div id="chartDiskHeat" class="chart-box"></div>
+    </div>
+    <div class="panel network-panel">
+      <div class="panel-title"><span class="icon-net"></span>网络流量 (MB/s)</div>
+      <div id="chartNetwork" class="chart-box"></div>
+    </div>
+    <div class="panel load-panel">
+      <div class="panel-title"><span class="icon-load"></span>系统负载趋势</div>
+      <div id="chartLoad" class="chart-box"></div>
+    </div>
+  </section>
+
+  <!-- Row 3: Host Grid (D3.js) -->
+  <section class="grid-row row-3">
+    <div class="panel host-panel">
+      <div class="panel-title"><span class="icon-host"></span>主机状态总览 · 按 CPU 负载着色</div>
+      <div id="hostGrid" class="chart-box"></div>
+    </div>
+  </section>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
